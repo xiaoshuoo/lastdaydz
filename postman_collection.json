@@ -1,0 +1,193 @@
+{
+  "info": {
+    "name": "Notes API",
+    "description": "Коллекция тестов для API заметок (Задание 2)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET /notes (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Статус 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Ответ это валидный JSON', function () {",
+              "    pm.response.to.be.json;",
+              "});",
+              "",
+              "pm.test('Есть нужные поля', function () {",
+              "    var signal = pm.response.json();",
+              "    if (signal.length > 0) {",
+              "        pm.expect(signal[0]).to.have.property('id');",
+              "        pm.expect(signal[0]).to.have.property('title_user');",
+              "        pm.expect(signal[0]).to.have.property('content');",
+              "        pm.expect(signal[0]).to.have.property('formatted_date');",
+              "    }",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/notes",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "notes"
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /notes пустой ответ (200 OK)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Статус 200', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test('Валидный JSON и пустой массив', function () {",
+              "    pm.response.to.be.json;",
+              "    var reiData = pm.response.json();",
+              "    pm.expect(reiData).to.eql([]);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/notes?id_user=999",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "notes"
+          ],
+          "query": [
+            {
+              "key": "id_user",
+              "value": "999"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /notes неверный параметр (400 Bad Request)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Статус 400', function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test('Ответ это валидный JSON', function () {",
+              "    pm.response.to.be.json;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/notes?id_user=abc",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "notes"
+          ],
+          "query": [
+            {
+              "key": "id_user",
+              "value": "abc"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET /notes ошибка сервера (500)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Статус 500', function () {",
+              "    pm.response.to.have.status(500);",
+              "});",
+              "",
+              "pm.test('Валидный JSON с полем error', function () {",
+              "    pm.response.to.be.json;",
+              "    var angelResp = pm.response.json();",
+              "    pm.expect(angelResp).to.have.property('error');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:5000/notes?test_error=1",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "5000",
+          "path": [
+            "notes"
+          ],
+          "query": [
+            {
+              "key": "test_error",
+              "value": "1"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
